@@ -1,40 +1,16 @@
-﻿using Dsw2026Ej14.Domain;
+﻿using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Models;
+using Dsw2026Ej14.Presentation.Presenters;
 
-namespace Dsw2026Ej14.Views;
+namespace Dsw2026Ej14.Presentation.Views;
 
-public class ConsoleView
+public class ListarVehiculosView : BaseView
 {
-    private Controlador _controlador;
+    private ListarVehiculosPresenter _presenter;
 
-    public ConsoleView()
+    public ListarVehiculosView()
     {
-        _controlador = new Controlador(this);
-    }
-
-    public void DibujarMenu()
-    {
-        string? opcion = null;
-        do
-        {
-            DibujarEncabezado();
-            Console.WriteLine("Elija una opción: \n");
-            Console.WriteLine("1. Listar vehículos");
-            Console.WriteLine("2. Agregar vehículo");
-            Console.WriteLine("3. Salir");
-            Console.WriteLine("\n");
-            Console.WriteLine("Ingrese su opción: ");
-            opcion = Console.ReadLine();
-            if (opcion == "1")
-            {
-                Console.WriteLine("Listando vehículos...");
-                _controlador.ListarVehiculos();
-            }
-            else if (opcion == "2")
-            {
-                AgregarVehiculo();
-            }
-        }
-        while (opcion != "3");
+        _presenter = new ListarVehiculosPresenter(this);
     }
 
     public void ListarVehiculos(List<VehiculoViewModel> vehiculos)
@@ -56,7 +32,7 @@ public class ConsoleView
         {
             vehiculosDict.Add(vehiculo.Patente, vehiculo.KmARecorrer);
         }
-        _controlador.CalcularConsumos(vehiculosDict);
+        _presenter.CalcularConsumos(vehiculosDict);
     }
 
     public void MostrarConsumos(double electricos, double combustible)
@@ -111,7 +87,7 @@ public class ConsoleView
         Console.WriteLine("=== Datos específicos para Vehículo Eléctrico ===");
         double kwhBase = LeerDecimal("kWh Base (por cada 100 km)");
 
-        bool resultado = _controlador.AgregarVehiculoElectrico(patente, marca, modelo, anio, 
+        bool resultado = _presenter.AgregarVehiculoElectrico(patente, marca, modelo, anio, 
             capacidadCarga, sucursal, kwhBase);
 
         if (resultado)
@@ -132,7 +108,7 @@ public class ConsoleView
         double kmPorLitro = LeerDecimal("Kilómetros por Litro");
         double litrosExtra = LeerDecimal("Litros Extra");
 
-        bool resultado = _controlador.AgregarVehiculoCombustible(patente, marca, modelo, anio, 
+        bool resultado = _presenter.AgregarVehiculoCombustible(patente, marca, modelo, anio, 
             capacidadCarga, sucursal, kmPorLitro, litrosExtra);
 
         if (resultado)
@@ -150,7 +126,7 @@ public class ConsoleView
         Console.WriteLine();
         Console.WriteLine("=== Seleccione una Sucursal ===");
 
-        List<Sucursal> sucursales = _controlador.ObtenerSucursales();
+        List<Sucursal> sucursales = _presenter.ObtenerSucursales();
 
         for (int i = 0; i < sucursales.Count; i++)
         {
@@ -256,57 +232,4 @@ public class ConsoleView
         }
     }
 
-    #region Util
-    private static void DibujarEncabezado()
-    {
-        LimpiarPantalla();
-        DibujarLinea();
-        CentrarTexto("Menú Principal - Empresa de Transporte", out int _);
-        DibujarLinea();
-    }
-
-    private static void CentrarTexto(string? texto, out int usado, int? ancho = null, bool salto = true)
-    {
-        texto ??= string.Empty;
-        ancho ??= Console.WindowWidth;
-        int largo = texto.Length;
-        if (largo > ancho)
-        {
-            largo = ancho.Value;
-            texto = texto.Substring(0, ancho.Value);
-        }
-        int espacios = (ancho.Value - largo) / 2;
-        espacios = espacios % 2 == 0 ? espacios : espacios + 1;
-        string fin = salto ? "\n" : string.Empty;
-        string final = new string(' ', espacios) + texto + fin;
-        Console.Write(final);
-        usado = final.Length;
-    }
-    private static void LimpiarPantalla()
-    {
-        Console.Clear();
-    }
-    private static void DibujarLinea()
-    {
-        var with = Console.WindowWidth;
-        for (int i = 0; i < with; i++)
-        {
-            Console.Write("-");
-        }
-    }
-    private static void DibujarEncabezado(params string[] columnas)
-    {
-        DibujarLinea();
-        int ancho = Console.WindowWidth / columnas.Length;
-
-        foreach (var columna in columnas)
-        {
-            Console.Write("|");
-            CentrarTexto(columna, out int l, ancho - 1, false);
-            Console.Write("".PadRight(ancho - 1 - l));
-        }
-        Console.Write("\n");
-        DibujarLinea();
-    }
-    #endregion
 }

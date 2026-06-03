@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Dsw2026Ej14.Data/Dsw2026Ej14.Data.csproj" Id="46e1c6d7-beab-4993-a83c-cf9d82a67da1" />
   <Project Path="Dsw2026Ej14.Domain/Dsw2026Ej14.Domain.csproj" Id="98cb03e8-11b8-4dd0-af98-b01de53de4ae" />
-  <Project Path="Dsw2026Ej14/Dsw2026Ej14.csproj" />
+  <Project Path="Dsw2026Ej14/Dsw2026Ej14.Presentation.csproj" />
 </Solution>

@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Dsw2026Ej14.Domain\Dsw2026Ej14.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="Sources\responsables.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

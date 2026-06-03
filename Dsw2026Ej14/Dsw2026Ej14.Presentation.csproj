@@ -8,13 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="Data\*.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <ProjectReference Include="..\Dsw2026Ej14.Data\Dsw2026Ej14.Data.csproj" />
+    <ProjectReference Include="..\Dsw2026Ej14.Domain\Dsw2026Ej14.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Data\" />
+    <Folder Include="Interfaces\" />
   </ItemGroup>
 
 </Project>

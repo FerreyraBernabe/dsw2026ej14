@@ -1,14 +1,16 @@
 ﻿using Dsw2026Ej14.Data;
-using Dsw2026Ej14.Domain;
+using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Models;
+using Dsw2026Ej14.Presentation.Views;
 
-namespace Dsw2026Ej14.Views;
+namespace Dsw2026Ej14.Presentation.Presenters;
 
-public class Controlador
+public class ListarVehiculosPresenter
 {
 
-    private readonly ConsoleView _vista;
+    private readonly ListarVehiculosView _vista;
 
-    public Controlador(ConsoleView vista)
+    public ListarVehiculosPresenter(ListarVehiculosView vista)
     {
         _vista = vista;
     }
