@@ -34,7 +34,7 @@ namespace Dsw2026Ej14.Presentation.Views
                 }
                 else if (opcion == "2")
                 {
-                    //AgregarVehiculo();
+                    _presenter.AddVehiculos();
                 }
             }
             while (opcion != "3");

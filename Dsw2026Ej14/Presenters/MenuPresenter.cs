@@ -16,6 +16,10 @@ namespace Dsw2026Ej14.Presentation.Presenters
         {
             _ = new ListarVehiculosView();
         }
+        public void AddVehiculos() 
+        {
+            _ = new AddVehiculosView();
+        }
 
     }
 }
