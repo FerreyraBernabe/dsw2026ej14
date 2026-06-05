@@ -1,4 +1,5 @@
 ﻿using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Interfaces;
 using Dsw2026Ej14.Presentation.Presenters;
 using System;
 using System.Collections.Generic;
@@ -6,14 +7,12 @@ using System.Text;
 
 namespace Dsw2026Ej14.Presentation.Views
 {
-    public class AddVehiculosView : BaseView
+    public class AddVehiculosView : BaseView, IAddVehiculosView
     {
-        private AddVehiculosPresenter _presenter;
+        private IAddVehiculosPresenter _presenter;
 
         public AddVehiculosView() 
         {
-            _presenter = new AddVehiculosPresenter(this);
-            this.AgregarVehiculo();
         }
 
         public void AgregarVehiculo()
@@ -49,6 +48,7 @@ namespace Dsw2026Ej14.Presentation.Views
             }
         }
 
+        #region private methods
         private void AgregarVehiculoElectrico(string patente, string marca, string modelo, int anio,
             double capacidadCarga, Sucursal sucursal)
         {
@@ -168,5 +168,8 @@ namespace Dsw2026Ej14.Presentation.Views
             Console.WriteLine("Presione una tecla para continuar...");
             Console.ReadLine();
         }
+        #endregion
+
+        public void SetPresenter(IAddVehiculosPresenter presenter) => _presenter = presenter;
     }
 }

@@ -17,6 +17,8 @@ namespace Dsw2026Ej14.Presentation
             services.AddTransient<IMenuPresenter, MenuPresenter>();
             services.AddTransient<IListarVehiculosView, ListarVehiculosView>();
             services.AddTransient<IListarVehiculosPresenter, ListarVehiculosPresenter>();
+            services.AddTransient<IAddVehiculosPresenter, AddVehiculosPresenter>();
+            services.AddTransient<IAddVehiculosView, AddVehiculosView>();
             services.AddSingleton<GestorPresenters>();
 
             //Resolver instancia o dependencia

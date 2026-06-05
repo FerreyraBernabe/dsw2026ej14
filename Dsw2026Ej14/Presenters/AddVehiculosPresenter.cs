@@ -1,5 +1,6 @@
 ﻿using Dsw2026Ej14.Data;
 using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Interfaces;
 using Dsw2026Ej14.Presentation.Views;
 using System;
 using System.Collections.Generic;
@@ -7,13 +8,15 @@ using System.Text;
 
 namespace Dsw2026Ej14.Presentation.Presenters
 {
-    public class AddVehiculosPresenter
+    public class AddVehiculosPresenter : IAddVehiculosPresenter
     {
-        private AddVehiculosView _vista;
+        private IAddVehiculosView _vista;
 
-        public AddVehiculosPresenter(AddVehiculosView vista)
+        public AddVehiculosPresenter(IAddVehiculosView vista)
         {
             _vista = vista;
+            _vista.SetPresenter(this);
+            _vista.AgregarVehiculo();
         }
 
         public List<Sucursal> ObtenerSucursales()

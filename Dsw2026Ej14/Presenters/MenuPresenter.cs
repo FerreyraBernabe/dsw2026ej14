@@ -23,7 +23,7 @@ namespace Dsw2026Ej14.Presentation.Presenters
         }
         public void AddVehiculos() 
         {
-            _ = new AddVehiculosView();
+            _gestor.NavegarA<IAddVehiculosPresenter>();
         }
 
     }
