@@ -8,12 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Dsw2026Ej14.Data\Dsw2026Ej14.Data.csproj" />
-    <ProjectReference Include="..\Dsw2026Ej14.Domain\Dsw2026Ej14.Domain.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Interfaces\" />
+    <ProjectReference Include="..\Dsw2026Ej14.Data\Dsw2026Ej14.Data.csproj" />
+    <ProjectReference Include="..\Dsw2026Ej14.Domain\Dsw2026Ej14.Domain.csproj" />
   </ItemGroup>
 
 </Project>

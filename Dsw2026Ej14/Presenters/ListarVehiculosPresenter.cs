@@ -1,18 +1,21 @@
 ﻿using Dsw2026Ej14.Data;
 using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Interfaces;
 using Dsw2026Ej14.Presentation.Models;
 using Dsw2026Ej14.Presentation.Views;
 
 namespace Dsw2026Ej14.Presentation.Presenters;
 
-public class ListarVehiculosPresenter
+public class ListarVehiculosPresenter : IListarVehiculosPresenter
 {
 
-    private readonly ListarVehiculosView _vista;
+    private readonly IListarVehiculosView _vista;
 
-    public ListarVehiculosPresenter(ListarVehiculosView vista)
+    public ListarVehiculosPresenter(IListarVehiculosView vista)
     {
         _vista = vista;
+        _vista.SetPresenter(this);
+        ListarVehiculos();
     }
 
     public void ListarVehiculos()

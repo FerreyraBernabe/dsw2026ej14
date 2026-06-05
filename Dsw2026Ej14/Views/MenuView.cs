@@ -1,18 +1,13 @@
-﻿using Dsw2026Ej14.Presentation.Presenters;
+﻿using Dsw2026Ej14.Presentation.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Dsw2026Ej14.Presentation.Views
 {
-    public class MenuView : BaseView
+    public class MenuView : BaseView, IMenuView
     {
-        private MenuPresenter _presenter;
-
-        public MenuView()
-        {
-            _presenter = new MenuPresenter(this);
-        }
+        private IMenuPresenter _presenter;
 
         public void DibujarMenu()
         {
@@ -38,6 +33,11 @@ namespace Dsw2026Ej14.Presentation.Views
                 }
             }
             while (opcion != "3");
+        }
+
+        public void SetPresentador(IMenuPresenter presenter) 
+        {
+            _presenter = presenter;
         }
 
     }

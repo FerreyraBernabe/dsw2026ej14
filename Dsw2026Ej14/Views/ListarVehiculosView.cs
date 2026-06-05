@@ -1,17 +1,16 @@
 ﻿using Dsw2026Ej14.Domain.Entities;
+using Dsw2026Ej14.Presentation.Interfaces;
 using Dsw2026Ej14.Presentation.Models;
 using Dsw2026Ej14.Presentation.Presenters;
 
 namespace Dsw2026Ej14.Presentation.Views;
 
-public class ListarVehiculosView : BaseView
+public class ListarVehiculosView : BaseView, IListarVehiculosView
 {
-    private ListarVehiculosPresenter _presenter;
+    private IListarVehiculosPresenter _presenter;
 
     public ListarVehiculosView()
     {
-        _presenter = new ListarVehiculosPresenter(this);
-        _presenter.ListarVehiculos();
     }
 
     public void ListarVehiculos(List<VehiculoViewModel> vehiculos)
@@ -48,7 +47,7 @@ public class ListarVehiculosView : BaseView
         Console.ReadLine();
     }
 
-    private void DibjuarDatos(int columnas, List<VehiculoViewModel> vehiculos)
+     void DibjuarDatos(int columnas, List<VehiculoViewModel> vehiculos)
     {
         int ancho = Console.WindowWidth / columnas;
         foreach (var vehiculo in vehiculos)
@@ -79,5 +78,5 @@ public class ListarVehiculosView : BaseView
             Console.Write("".PadRight(ancho - 1 - l));
         }
     }
-
+    public void SetPresenter(IListarVehiculosPresenter presenter) => _presenter = presenter;
 }
