@@ -1,7 +1,7 @@
-﻿using Dsw2026Ej14.Data;
+﻿
+using Dsw2026Ej14.Data.Interfaces;
 using Dsw2026Ej14.Domain.Entities;
 using Dsw2026Ej14.Presentation.Interfaces;
-using Dsw2026Ej14.Presentation.Views;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,10 +10,12 @@ namespace Dsw2026Ej14.Presentation.Presenters
 {
     public class AddVehiculosPresenter : IAddVehiculosPresenter
     {
-        private IAddVehiculosView _vista;
+        private readonly IAddVehiculosView _vista;
+        private readonly IPersistencia _datos;
 
-        public AddVehiculosPresenter(IAddVehiculosView vista)
+        public AddVehiculosPresenter(IAddVehiculosView vista, IPersistencia datos)
         {
+            _datos = datos;
             _vista = vista;
             _vista.SetPresenter(this);
             _vista.AgregarVehiculo();
@@ -21,7 +23,7 @@ namespace Dsw2026Ej14.Presentation.Presenters
 
         public List<Sucursal> ObtenerSucursales()
         {
-            return Persistencia.GetSucursales();
+            return _datos.GetSucursales();
         }
 
         public bool AgregarVehiculoElectrico(string patente, string marca, string modelo, int anio,
@@ -29,7 +31,7 @@ namespace Dsw2026Ej14.Presentation.Presenters
         {
             VehiculoElectrico vehiculo = new VehiculoElectrico(patente, marca, modelo, anio,
                 capacidadCarga, sucursal, kwhBase);
-            return Persistencia.AgregarVehiculo(vehiculo);
+            return _datos.AgregarVehiculo(vehiculo);
         }
 
         public bool AgregarVehiculoCombustible(string patente, string marca, string modelo, int anio,
@@ -37,7 +39,7 @@ namespace Dsw2026Ej14.Presentation.Presenters
         {
             VehiculoCombustible vehiculo = new VehiculoCombustible(patente, marca, modelo, anio,
                 capacidadCarga, sucursal, kilometrosPorLitro, litrosExtra);
-            return Persistencia.AgregarVehiculo(vehiculo);
+            return _datos.AgregarVehiculo(vehiculo);
         }
     }
 }

@@ -1,8 +1,9 @@
-﻿using Dsw2026Ej14.Data;
+﻿
+using Dsw2026Ej14.Data.Interfaces;
 using Dsw2026Ej14.Domain.Entities;
 using Dsw2026Ej14.Presentation.Interfaces;
 using Dsw2026Ej14.Presentation.Models;
-using Dsw2026Ej14.Presentation.Views;
+
 
 namespace Dsw2026Ej14.Presentation.Presenters;
 
@@ -10,9 +11,11 @@ public class ListarVehiculosPresenter : IListarVehiculosPresenter
 {
 
     private readonly IListarVehiculosView _vista;
+    private readonly IPersistencia _datos;
 
-    public ListarVehiculosPresenter(IListarVehiculosView vista)
+    public ListarVehiculosPresenter(IListarVehiculosView vista, IPersistencia datos)
     {
+        _datos = datos;
         _vista = vista;
         _vista.SetPresenter(this);
         ListarVehiculos();
@@ -21,7 +24,7 @@ public class ListarVehiculosPresenter : IListarVehiculosPresenter
     public void ListarVehiculos()
     {
         List<VehiculoViewModel> vehiculos = [];
-        foreach (Vehiculo vehiculo in Persistencia.GetVehiculos())
+        foreach (Vehiculo vehiculo in _datos.GetVehiculos())
         {
             vehiculos.Add(new VehiculoViewModel(vehiculo));
         }
@@ -35,7 +38,7 @@ public class ListarVehiculosPresenter : IListarVehiculosPresenter
         foreach (KeyValuePair<string, double> entry in vehiculos)
         {
             double consumo = 0;
-            Vehiculo? vehiculo = Persistencia.GetVehiculo(entry.Key);
+            Vehiculo? vehiculo = _datos.GetVehiculo(entry.Key);
             if (vehiculo != null)
             {
                 consumo = vehiculo.CalcularConsumo(entry.Value);
