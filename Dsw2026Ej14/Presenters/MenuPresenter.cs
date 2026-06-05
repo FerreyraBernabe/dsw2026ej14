@@ -19,7 +19,6 @@ namespace Dsw2026Ej14.Presentation.Presenters
         }
         public void ListarVehiculos()
         {
-            //_ = new ListarVehiculosView();
             _gestor.NavegarA<IListarVehiculosPresenter>();
         }
         public void AddVehiculos() 
